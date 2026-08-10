@@ -1,0 +1,29 @@
+<section class="card block">
+  <h1 class="title">Password Generator</h1>
+  <p class="subtitle">Strong, random passwords generated locally in your browser — nothing is ever sent anywhere.</p>
+
+  <label class="label" for="length">Length: {{ length }}</label>
+  <input id="length" type="range" min="4" max="64" [(ngModel)]="length" />
+
+  <div class="toggles">
+    <label><input type="checkbox" [(ngModel)]="upper" /> A-Z</label>
+    <label><input type="checkbox" [(ngModel)]="lower" /> a-z</label>
+    <label><input type="checkbox" [(ngModel)]="digits" /> 0-9</label>
+    <label><input type="checkbox" [(ngModel)]="symbols" /> !@#$</label>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" (click)="generate()" type="button">Generate</button>
+    <button class="btn" (click)="copy()" type="button" [disabled]="!password">Copy</button>
+  </div>
+</section>
+
+@if (password) {
+  <section class="card block output">
+    <pre class="pw">{{ password }}</pre>
+    <div class="meter">
+      <div class="meter-fill" [style.width.%]="strength * 25" [attr.data-level]="strength"></div>
+    </div>
+    <p class="hint">Strength: {{ strengthLabel }} · {{ strength }}/4 &#8226; {{ length }} chars</p>
+  </section>
+}
