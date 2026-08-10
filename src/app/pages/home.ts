@@ -16,6 +16,7 @@ export class Home {
   symbols = true;
   excludeAmbiguous = false;
   password = '';
+  history: string[] = [];
 
   private readonly chars = {
     upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -54,6 +55,11 @@ export class Home {
     const bytes = new Uint32Array(this.length);
     crypto.getRandomValues(bytes);
     this.password = Array.from(bytes, (b) => pool[b % pool.length]).join('');
+    this.history = [this.password, ...this.history].slice(0, 5);
+  }
+
+  copyFromHistory(item: string): void {
+    navigator.clipboard.writeText(item).catch(() => alert('Copy failed.'));
   }
 
   copy(): void {
