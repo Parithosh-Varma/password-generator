@@ -14,6 +14,7 @@ export class Home {
   lower = true;
   digits = true;
   symbols = true;
+  excludeAmbiguous = false;
   password = '';
 
   private readonly chars = {
@@ -22,6 +23,7 @@ export class Home {
     digits: '0123456789',
     symbols: '!@#$%^&*()_-+=<>?',
   };
+  private readonly ambiguous = /[0O1lI|`'"\\]/g;
 
   get strength(): number {
     let score = 0;
@@ -42,11 +44,12 @@ export class Home {
   }
 
   generate(): void {
-    const pool =
+    let pool =
       (this.upper ? this.chars.upper : '') +
       (this.lower ? this.chars.lower : '') +
       (this.digits ? this.chars.digits : '') +
       (this.symbols ? this.chars.symbols : '');
+    if (this.excludeAmbiguous) pool = pool.replace(this.ambiguous, '');
     if (!pool) return;
     const bytes = new Uint32Array(this.length);
     crypto.getRandomValues(bytes);
