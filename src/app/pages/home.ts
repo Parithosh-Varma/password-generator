@@ -1,0 +1,60 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './home.html',
+  styleUrl: './home.css',
+})
+export class Home {
+  length = 20;
+  upper = true;
+  lower = true;
+  digits = true;
+  symbols = true;
+  password = '';
+
+  private readonly chars = {
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    digits: '0123456789',
+    symbols: '!@#$%^&*()_-+=<>?',
+  };
+
+  get strength(): number {
+    let score = 0;
+    if (this.length >= 12) score++;
+    if (this.length >= 20) score++;
+    let types = 0;
+    if (this.upper) types++;
+    if (this.lower) types++;
+    if (this.digits) types++;
+    if (this.symbols) types++;
+    if (types >= 3) score++;
+    if (types === 4) score++;
+    return score;
+  }
+
+  get strengthLabel(): string {
+    return ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'][this.strength] ?? 'Good';
+  }
+
+  generate(): void {
+    const pool =
+      (this.upper ? this.chars.upper : '') +
+      (this.lower ? this.chars.lower : '') +
+      (this.digits ? this.chars.digits : '') +
+      (this.symbols ? this.chars.symbols : '');
+    if (!pool) return;
+    const bytes = new Uint32Array(this.length);
+    crypto.getRandomValues(bytes);
+    this.password = Array.from(bytes, (b) => pool[b % pool.length]).join('');
+  }
+
+  copy(): void {
+    if (!this.password) return;
+    navigator.clipboard.writeText(this.password).catch(() => alert('Copy failed.'));
+  }
+}
