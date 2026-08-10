@@ -28,3 +28,18 @@
     <p class="hint">Strength: {{ strengthLabel }} · {{ strength }}/4 &#8226; {{ length }} chars</p>
   </section>
 }
+
+@if (history.length > 1) {
+  <section class="card block output">
+    <h2 class="history-title">History (session only)</h2>
+    <ul class="history-list">
+      @for (item of history; track item) {
+        <li class="history-item">
+          <code>{{ item }}</code>
+          <button class="btn" (click)="copyFromHistory(item)" type="button">Copy</button>
+        </li>
+      }
+    </ul>
+    <p class="hint">Cleared automatically when you close the tab.</p>
+  </section>
+}

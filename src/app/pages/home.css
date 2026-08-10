@@ -24,5 +24,15 @@ input[type="range"] { width: 100%; accent-color: hsl(var(--primary)); }
 .meter-fill[data-level="3"] { background: hsl(142 71% 45%); }
 .meter-fill[data-level="4"] { background: hsl(239 84% 67%); }
 .hint { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); margin: 0.5rem 0 0; }
+.history-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+.history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.history-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.history-item code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  color: hsl(var(--foreground));
+}
+.history-item .btn { padding: 0.25rem 0.625rem; font-size: 0.75rem; }
 
 @media (max-width: 480px) { .block { padding: 1rem; } }
