@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -65,5 +65,19 @@ export class Home {
   copy(): void {
     if (!this.password) return;
     navigator.clipboard.writeText(this.password).catch(() => alert('Copy failed.'));
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent): void {
+    // Ctrl/Cmd + G to generate new password
+    if ((event.ctrlKey || event.metaKey) && event.key === 'g') {
+      event.preventDefault();
+      this.generate();
+    }
+    // Ctrl/Cmd + C to copy password (only when not in input)
+    if ((event.ctrlKey || event.metaKey) && event.key === 'c' && !window.getSelection()?.toString()) {
+      event.preventDefault();
+      this.copy();
+    }
   }
 }
